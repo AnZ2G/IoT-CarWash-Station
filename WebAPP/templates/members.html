@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+
+  <h2>会员管理</h2>
+
+  <!-- 提示消息 -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, msg in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+          {{ msg }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <!-- 添加会员 -->
+  <h4 class="mt-4">添加会员</h4>
+  <form action="{{ url_for('add_member') }}" method="POST" class="row g-3">
+    <div class="col-md-2">
+      <input type="text" class="form-control" name="user_id" placeholder="用户ID" required>
+    </div>
+    <div class="col-md-2">
+      <input type="text" class="form-control" name="card_number" placeholder="卡号" required>
+    </div>
+    <div class="col-md-2">
+      <input type="text" class="form-control" name="phone" placeholder="手机号（可选）">
+    </div>
+    <div class="col-md-2">
+      <input type="email" class="form-control" name="email" placeholder="邮箱（可选）">
+    </div>
+    <div class="col-md-2">
+      <input type="number" step="0.01" class="form-control" name="balance" placeholder="初始余额" required>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary w-100">添加</button>
+    </div>
+  </form>
+
+  <!-- 充值 -->
+  <h4 class="mt-5">会员充值</h4>
+  <form action="{{ url_for('recharge') }}" method="POST" class="row g-3">
+    <div class="col-md-3">
+      <input type="text" class="form-control" name="user_id" placeholder="用户ID" required>
+    </div>
+    <div class="col-md-3">
+      <input type="number" class="form-control" name="amount" placeholder="充值金额" required>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-success">充值</button>
+    </div>
+  </form>
+
+  <!-- 最近数据库交易记录 -->
+  <h4 class="mt-5">近期交易记录（数据库）</h4>
+  <table class="table table-bordered table-striped mt-3">
+    <thead>
+      <tr>
+        <th>交易ID</th>
+        <th>用户ID</th>
+        <th>金额</th>
+        <th>交易后余额</th>
+        <th>原因</th>
+        <th>时间</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in recent_ops %}
+      <tr>
+        <td>{{ t.TransactionID }}</td>
+        <td>{{ t.UserID }}</td>
+        <td>{{ t.Amount }}</td>
+        <td>{{ t.BalanceAfter }}</td>
+        <td>{{ t.Reason }}</td>
+        <td>{{ t.Timestamp }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<script>
+// 简单记录本地操作，不刷新数据库
+let ops = [];
+function addOperation(action, user, amount, balance, reason) {
+  const time = new Date().toISOString().slice(0,19).replace("T"," ");
+  ops.unshift({action, user, amount, balance, reason, time});
+  if (ops.length > 10) ops = ops.slice(0,10);
+
+  const tbody = document.querySelector("#recentOps tbody");
+  tbody.innerHTML = "";
+  ops.forEach(op => {
+    tbody.innerHTML += `
+      <tr>
+        <td>${op.action}</td>
+        <td>${op.user}</td>
+        <td>${op.amount}</td>
+        <td>${op.balance ?? "-"}</td>
+        <td>${op.reason}</td>
+        <td>${op.time}</td>
+      </tr>
+    `;
+  });
+}
+</script>
+{% endblock %}

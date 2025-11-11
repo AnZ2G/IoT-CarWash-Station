@@ -1,0 +1,30 @@
+{
+  "idf.customExtraVars": {
+    "IDF_TARGET": "esp32s3"
+  },
+  "clangd.path": "D:\\Espressif\\tools\\esp-clang\\16.0.1-fe4f10a809\\esp-clang\\bin\\clangd.exe",
+  "clangd.arguments": [
+    "--background-index",
+    "--query-driver=D:\\Espressif\\tools\\xtensa-esp-elf\\esp-13.2.0_20240530\\xtensa-esp-elf\\bin\\xtensa-esp32s3-elf-gcc.exe",
+    "--compile-commands-dir=d:\\backdata\\carwash\\ESP-IDF\\ESP32-S3-Touch-LCD-4.3-Demo\\ESP-IDF\\08_lvgl_Porting\\build"
+  ],
+  "idf.flashType": "UART",
+  "idf.portWin": "COM6",
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+  "files.associations": {
+    "esp_lcd_touch.h": "c",
+    "esp_err.h": "c",
+    "usb_serial_jtag_ll.h": "c",
+    "usb_serial_jtag_hal.h": "c",
+    "usb_dwc_periph.h": "c",
+    "usb_periph.h": "c",
+    "regi2c_ctrl.h": "c",
+    "soc.h": "c",
+    "esp_rom_sys.h": "c",
+    "waveshare_rgb_lcd_port.h": "c",
+    "lvgl_port.h": "c",
+    "esp_random.h": "c",
+    "my_aws_iot.h": "c",
+    "esp_heap_caps.h": "c"
+  }
+}

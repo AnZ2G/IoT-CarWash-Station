@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <!-- 四个统计卡片 -->
+  <div class="row mt-4">
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h6>会员总数</h6>
+          <h3>{{ total_users }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h6>本月活跃会员数</h6>
+          <h3>{{ active_users }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h6>本月充值总额</h6>
+          <h3>￥{{ recharge_sum }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h6>本月消费总额</h6>
+          <h3>￥{{ consume_sum }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 最近交易记录 -->
+  <h2 class="mt-4">近期交易记录</h2>
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>交易ID</th>
+          <th>用户ID</th>
+          <th>金额</th>
+          <th>交易后余额</th>
+          <th>原因</th>
+          <th>时间</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for tx in recent_tx %}
+        <tr>
+          <td>{{ tx.TransactionID }}</td>
+          <td>{{ tx.UserID }}</td>
+          <td>
+            {% if tx.Amount > 0 %}
+              <span class="text-success">+{{ tx.Amount }}</span>
+            {% else %}
+              <span class="text-danger">{{ tx.Amount }}</span>
+            {% endif %}
+          </td>
+          <td>{{ tx.BalanceAfter }}</td>
+          <td>{{ tx.Reason }}</td>
+          <td>{{ tx.Timestamp[:19] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
